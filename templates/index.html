@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='home.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+</head>
+
+<body>
+    <div class="main-container">
+
+        <div class="content-wrapper">
+            <section class="intro">
+                <h1 class="welcome-text">Welcome.</h1>
+                <div class="bio">
+                    <p>My name is <span>Patience Kyalo</span>, I am a Junior Full Stack Developer specializing in
+                        building seamless digital experiences from logic to layout.</p>
+                    <p>I believe that great code should be as beautiful on the inside as it is on the outside.</p>
+                </div>
+            </section>
+        </div>
+
+        <div id="container">
+            <h2 class="section-title">Projects</h2>
+
+            <div class="project-list">
+
+                <div class="project-item">
+                    <h3 onclick="openModal('modal-movie')" style="cursor: pointer;">Movie Insights API</h3>
+                    <span class="project-tech">Java, Spring Boot, MongoDB</span>
+                </div>
+
+                <section id="modal-movie" class="modal-hidden">
+
+                    <div class="modal-content">
+
+                        <div class="modal-header">
+                            <img src="{{ url_for('static', filename='movie-review.png') }}" width="190px" height="190px"
+                                style="margin-bottom: 10px;">
+                            <button class="close-btn" onclick="closeModal('modal-movie')">x</button>
+                        </div>
+
+                        <div class="modal-body">
+                            <p>In a world of fragmented media, building a centralized system for community-driven film
+                                analysis requires a backend that is both high-performing and highly flexible. I
+                                developed this API to handle dynamic data structures (reviews, ratings, and metadata)
+                                while ensuring that the system can scale as the user base and movie catalog grow.</p>
+                            <h4>Architecture</h4>
+                            <ul>
+                                <li><strong>Controller Layer:</strong> Manages REST endpoints, ensuring clean request
+                                    mapping and status code management.</li>
+                                <li><strong>Service Layer:</strong> Contains the core business logic, abstracting the
+                                    complex operations from the API consumers.</li>
+                                <li><strong>Repository Layer (Spring Data MongoDB)::</strong> Leverages the power of
+                                    NoSQL to store unstructured movie data and user reviews, allowing for rapid schema
+                                    evolution without migration headaches.</li>
+                                <li><strong>Database (MongoDB):</strong> Chosen for its document-oriented nature, which
+                                    perfectly maps to the nested structure of movie metadata and real-time review
+                                    updates.</li>
+                            </ul>
+                            <h4>Key Features</h4>
+                            <ul>
+                                <li><strong>Template-Based Queries:</strong> Implemented MongoTemplate for complex data
+                                    operations, such as pushing new reviews into existing movie documents without
+                                    overwriting data—a critical "real-world" optimization for social features.</li>
+                                <li><strong>Dependency Injection:</strong> Mastered Spring’s Inversion of Control (IoC)
+                                    to create a decoupled codebase where components are easily testable and
+                                    maintainable.</li>
+                                <li><strong>Environmental Security:</strong> Configured the application to use
+                                    environment variables for sensitive database credentials, following
+                                    industry-standard security practices for production environments.</li>
+                                <li><strong>Cross-Origin Resource Sharing (CORS):</strong> Properly architected the
+                                    backend to securely communicate with modern frontend frameworks (React/Angular),
+                                    ensuring cross-domain compatibility.</li>
+                            </ul>
+                        </div>
+                        <div class="modal-footer">
+                            <a href="https://github.com/patience9kyalo/movieReview-Backend.git">
+                                <i class="fa-brands fa-github"></i>
+                            </a>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="project-item">
+                    <h3 onclick="openModal('modal-auth')" style="cursor: pointer;">Secure Identity & Access Management
+                        Portal</h3>
+                    <span class="project-tech">Tailwind CSS, Express,js, Mongo DB</span>
+                </div>
+
+                <section id="modal-auth" class="modal-hidden">
+
+                    <div class="modal-content">
+
+                        <div class="modal-header">
+                            <img src="{{ url_for('static', filename='auth.png') }}" width="190px" height="190px"
+                                style="margin-bottom: 10px;">
+                            <button class="close-btn" onclick="closeModal('modal-auth')">x</button>
+                        </div>
+
+                        <div class="modal-body">
+                            <p>I built this dedicated Authentication Portal to master the complexities of Stateful vs.
+                                Stateless sessions, Password Hashing, and Protected Routing. The goal was to create a
+                                "Security-First" gateway that could be integrated into any full-stack ecosystem.</p>
+                            <h4>Architecture</h4>
+                            <ul>
+                                <li><strong>Middleware:</strong> I developed custom Express middleware that intercepts
+                                    every request to "Protected Routes." If a valid token isn't present, the request is
+                                    rejected before it ever touches the business logic.</li>
+                                <li><strong>Session Management:</strong> Utilized Express-session to manage user
+                                    sessions,ensuring that users remain authenticated across different pages while
+                                    maintaining security.</li>
+                                <li><strong>Responsive Design:</strong> Leveraged Tailwind CSS to create a responsive
+                                    and visually appealing interface that works seamlessly across devices.</li>
+                                <li><strong>Database Integration:</strong> Used MongoDB to store user data securely,
+                                    with proper indexing for efficient querying and retrieval.</li>
+                            </ul>
+                        </div>
+                        <div class="modal-footer">
+                            <a href="https://github.com/patience9kyalo/auth-page.git">
+                                <i class="fa-brands fa-github"></i>
+                            </a>
+
+                        </div>
+                    </div>
+                </section>
+
+                <div class="project-item">
+                    <h3 onclick="openModal('modal-portfolio')" style="cursor: pointer;">Personal Portfolio Website</h3>
+                    <span class="project-tech">HTML, CSS, Flask</span>
+                </div>
+
+                <section id="modal-portfolio" class="modal-hidden">
+
+                    <div class="modal-content">
+
+                        <div class="modal-header">
+                            <img src="{{ url_for('static', filename='Portfolio-site.png') }}" width="190px"
+                                height="190px" style="margin-bottom: 10px;">
+                            <button class="close-btn" onclick="closeModal('modal-portfolio')">x</button>
+                        </div>
+
+                        <div class="modal-body">
+                            <p>To showcase my skills and projects, I built this Personal Portfolio Website using Flask
+                                for the backend and HTML/CSS for the frontend. The goal was to create a clean,
+                                responsive design that effectively communicates my experience and projects to potential
+                                employers.</p>
+                            <h4>Architecture</h4>
+                            <ul>
+                                <li><strong>Flask Backend:</strong> Set up a simple Flask application to serve the
+                                    portfolio pages and handle any form submissions (e.g., contact form).</li>
+                                <li><strong>Template Rendering:</strong> Used Jinja2 templating engine to dynamically
+                                    render project information and other content on the frontend.</li>
+                                <li><strong>Responsive Design:</strong> Crafted a responsive layout using CSS Flexbox
+                                    and Media Queries to ensure the site looks great on all devices.</li>
+                            </ul>
+                        </div>
+
+                        <div class="modal-footer">
+                            <span class="project-tech">HTML, CSS, Flask</span>
+                        </div>
+
+                    </div>
+                </section>
+
+                <div class="project-item">
+                    <h3 onclick="openModal('modal-logscribe')" style="cursor: pointer;">LogScribe</h3>
+                    <span class="project-tech">Python, Flask, chart.js</span>
+                </div>
+
+                <section id="modal-logscribe" class="modal-hidden">
+
+                    <div class="modal-content">
+
+                        <div class="modal-header">
+                            <img src="{{ url_for('static', filename='logscribe.png') }}" width="50px" height="50px"
+                                alt="Project 4">
+                            <button class="close-btn" onclick="closeModal('modal-logscribe')">x</button>
+                        </div>
+
+                        <div class="modal-body">
+                            <p>LogScribe is a powerful log analysis and visualization tool designed to help developers
+                                and system administrators make sense of complex log data. Built with Python and Flask,
+                                LogScribe provides an intuitive interface for uploading log files, parsing them, and
+                                visualizing key metrics using Chart.js.</p>
+                            <h4>Architecture</h4>
+                            <ul>
+                                <li><strong>Flask Backend:</strong> Handles file uploads, processes log data, and serves
+                                    the frontend interface.</li>
+                                <li><strong>Log Parsing:</strong> Utilizes Python's built-in libraries to parse various
+                                    log formats (e.g., Apache, Nginx) and extract relevant information such as
+                                    timestamps, error levels, and messages.</li>
+                                <li><strong>Data Visualization:</strong> Integrates Chart.js to create dynamic charts
+                                    that visualize trends in log data, such as error rates over time or distribution of
+                                    log levels.</li>
+                                <li><strong>User Interface:</strong> Designed a clean and user-friendly interface using
+                                    HTML/CSS to allow users to easily navigate through their log data and insights.</li>
+                                <li><strong>Data:</strong> Used Apache log format for parsing and analysis.</li>
+                            </ul>
+                        </div>
+
+                        <div class="modal-footer">
+                            <span class="project-tech">Python, Flask, Chart.js</span>
+                        </div>
+
+
+                    </div>
+                </section>
+            </div>
+        </div>
+
+
+        <div class="footer">
+            <p>©2026 patiencekyalo.com</p>
+        </div>
+
+        <script src="{{url_for('static', filename='script.js') }}"></script>
+</body>
+
+
+</html>
